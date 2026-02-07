@@ -1,0 +1,163 @@
+/* Homepage Container Management Buttons */
+
+/* Button bar - positioned in the title row */
+.mgmt-bar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 6px;
+  z-index: 20;
+  flex-shrink: 0;
+}
+
+/* Base button style */
+.mgmt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  opacity: 0.7;
+  line-height: 1;
+  padding: 0;
+}
+
+.mgmt-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.mgmt-btn:active {
+  transform: scale(0.95);
+}
+
+/* Start button - green */
+.mgmt-start {
+  background: rgba(34, 197, 94, 0.15);
+  color: rgb(74, 222, 128);
+}
+.mgmt-start:hover {
+  background: rgba(34, 197, 94, 0.3);
+}
+
+/* Stop button - red */
+.mgmt-stop {
+  background: rgba(239, 68, 68, 0.15);
+  color: rgb(248, 113, 113);
+}
+.mgmt-stop:hover {
+  background: rgba(239, 68, 68, 0.3);
+}
+
+/* Restart button - blue */
+.mgmt-restart {
+  background: rgba(59, 130, 246, 0.15);
+  color: rgb(96, 165, 250);
+}
+.mgmt-restart:hover {
+  background: rgba(59, 130, 246, 0.3);
+}
+
+/* Hide button - gray */
+.mgmt-hide {
+  background: rgba(148, 163, 184, 0.15);
+  color: rgb(148, 163, 184);
+}
+.mgmt-hide:hover {
+  background: rgba(148, 163, 184, 0.3);
+}
+
+/* Loading state */
+.mgmt-loading {
+  opacity: 0.4;
+  pointer-events: none;
+  animation: mgmt-pulse 1s ease-in-out infinite;
+}
+
+@keyframes mgmt-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+/* Hidden service - collapsed with transition */
+.mgmt-hidden-service {
+  max-height: 0;
+  overflow: hidden;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0;
+  transition: max-height 0.3s ease, opacity 0.2s ease, margin 0.3s ease;
+}
+
+/* Hidden services badge - fixed bottom-right */
+#mgmt-hidden-badge {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 1000;
+}
+
+.mgmt-badge-toggle {
+  background: rgba(30, 41, 59, 0.9);
+  color: rgb(148, 163, 184);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.15s ease;
+}
+
+.mgmt-badge-toggle:hover {
+  background: rgba(30, 41, 59, 1);
+  color: rgb(203, 213, 225);
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+/* Hidden services panel */
+.mgmt-badge-panel {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  margin-bottom: 8px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  padding: 8px;
+  min-width: 200px;
+  max-height: 300px;
+  overflow-y: auto;
+  backdrop-filter: blur(12px);
+}
+
+.mgmt-badge-panel.mgmt-badge-open {
+  display: block;
+}
+
+.mgmt-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: rgb(203, 213, 225);
+}
+
+.mgmt-badge-row:hover {
+  background: rgba(148, 163, 184, 0.1);
+}
+
+.mgmt-badge-row .mgmt-btn {
+  width: auto;
+  padding: 2px 8px;
+  font-size: 11px;
+}
